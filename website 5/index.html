@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <title>Lallier Finance</title>
+  <meta
+  name="description"
+  content="Nous accompagnons les particuliers dans l'optimisation de leurs abonnements ainsi que dans la création d'épargne."
+  />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="stylesheet" href="styles/bootstrap-grid.min.css" />
+  <link rel="stylesheet" href="styles/main.css" />
+  <script src="js/jquery-3.6.0.min.js"></script>
+  <script src="js/fadein.js"></script>
+  <script
+  async
+  src="https://www.googletagmanager.com/gtag/js?id=G-Y3JX1CZZN7"
+  ></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+    gtag("js", new Date());
+
+    gtag("config", "G-Y3JX1CZZN7");
+  </script>
+  <script>
+    function submitContactForm(event) {
+      event.preventDefault();
+
+      const fullname = $("#fullname").val();
+      const postalCode = $("#postalCode").val();
+      const email = $("#email").val();
+      const phone = $("#phone").val();
+      const message = $("#message").val();
+      const data = {
+        fullname,
+        postalCode,
+        email,
+        phone,
+        message,
+      };
+
+      $.ajax({
+        type: "POST",
+        url: "https://kghf0ctm3j.execute-api.eu-west-3.amazonaws.com/contact-form",
+        dataType: "json",
+        crossDomain: "true",
+        contentType: "application/json; charset=utf-8",
+        data: JSON.stringify(data),
+        success: function () {
+          window.location.replace(
+            "https://lallierfinance.com/contact-form.html"
+            );
+        },
+      });
+    }
+  </script>
+</head>
+<body>
+  <div class="container-fluid">
+    <div class="menu">
+      <a href="/"
+      ><img src="images/logo.png" height="70" alt="Lallier Finance logo"
+      /></a>
+      <ul>
+        <li><a href="/">Accueil</a></li>
+        <li><a href="#about">À propos</a></li>
+        <li><a href="#our-services">Nos services</a></li>
+        <li><a href="#send-bills">Envoyez vos factures</a></li>
+        <li><a href="#contact-us">Nous contacter</a></li>
+      </ul>
+    </div>
+    <div class="landing">
+      <div class="row justify-content-center">
+        <div class="col-8">
+          <h2 class="text">
+            Notre but est de vous aider à réaliser des économies
+          </h2>
+        </div>
+      </div>
+    </div>
+    <div class="about" id="about">
+      <div class="row">
+        <div class="col content">
+          <h2 class="fadeIn">À propos de notre activité</h2>
+          <p class="fadeIn">
+            Nous sommes spécialisés dans la gestion des finances personnelles.
+          </p>
+          <p class="fadeIn">
+            En tant que conseiller, nous accompagnons les particuliers
+            dans l’optimisation de leurs abonnements ainsi que dans la
+            création d'épargne. Nous offrons un éventail complet de services, adaptables selon vos besoins. Quels que soient vos objectifs,
+            réalisons-les ensemble.
+          </p>
+          <p class="fadeIn">
+            Notre équipe d'experts et prête à vous aider à réaliser des
+            économies. Contactez-nous dès aujourd'hui.
+          </p>
+          <a class="button" href="#contact-us">Nous contacter</a>
+        </div>
+      </div>
+    </div>
+    <div class="services" id="our-services">
+      <div class="row">
+        <div class="col content">
+          <h2 class="fadeIn">Nos services</h2>
+          <div class="row justify-content-center">
+            <div class="col-4">
+              <div class="content">
+                <h3 class="fadeIn">Optimisation budgétaire</h3>
+                <p class="fadeIn">
+                  Notre objectif premier est de vous faire gagner de l'argent sur vos abonnements. Des économies considérables peuvent être réalisées chaque année. 
+                  Soyez zen, on fait jouer la concurrence pour vous et nous prenons en charge les démarches.
+                </p>
+              </div>
+              <img
+              src="images/optimisation-budgetaire.jpg"
+              alt="Optimisation budgetaire"
+              />
+            </div>
+            <div class="col-4">
+              <div class="content">
+                <h3 class="fadeIn">Création d'épargne</h3>
+                <p class="fadeIn">
+                  Afin de constituer un fond d’urgence pour un projet, faire un voyage, pour acquérir un bien immobilier ou pour votre retraite. Avec de l’épargne vous aborderez l’avenir avec sérénité. Commençons maintenant à bâtir votre épargne de demain.
+                </p>
+              </div>
+              <img
+              src="images/creation-d-epargne.jpg"
+              alt="Création d'épargne"
+              />
+            </div>
+            <div class="col-4">
+              <div class="content">
+                <h3 class="fadeIn">Investissement</h3>
+                <p class="fadeIn">
+                  Notre expertise des marchés financiers à votre service. Que vous souhaitiez une analyse  financière qu’il s’agisse d’une action, un indice, une matière première, une devise, ou une crypto-monnaie. Nous analyserons ensemble l’actif de votre choix.
+                </p>
+              </div>
+              <img src="images/investissement.jpg" alt="Investissement" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="bills" id="send-bills">
+      <div class="row">
+        <div class="col-6 image"></div>
+        <div class="col col-lg-6 content justify-content-center">
+          <h2 class="fadeIn">C'est simple, envoyez-nous vos factures</h2>
+          <p class="fadeIn">
+            Choisissez sur lesquels de vos abonnements vous souhaitez réaliser
+            des économies. Nous nous chargeons d'étudier vos factures et nous
+            vous garantissons de vous faire payer le meilleur prix.
+          </p>
+          <p class="fadeIn">
+            Une étude personnalisée vous sera envoyée sous 48h ouvrables.​
+          </p>
+          <p class="fadeIn">
+            Deux possibilités:<br />
+            On a trouvé une offre attractive et on vous propose de changer de
+            fournisseur ou vous avez déjà un tarif optimisé et, dans ce cas,
+            on garde un œil sur votre contrat et on revient vers vous si une
+            offre plus avantageuse se présente.​
+          </p>
+          <p class="fadeIn">Pourquoi vos factures?</p>
+          <p class="fadeIn">
+            Car c'est plus simple et cela nous permet d'étudier avec précision
+            votre situation. ​
+          </p>
+          <p class="fadeIn">
+            Toutes vos données sont sécurisées avec une politique stricte de
+            protection et de confidentialité. Nous ne faisons pas commerce de
+            vos données.
+          </p>
+          <ul>
+            <li class="fadeIn">
+              <img src="images/mobile.svg" width="48" alt="Mobile" />
+              Mobile
+            </li>
+            <li class="fadeIn">
+              <img
+              src="images/box-internet.svg"
+              width="48"
+              alt="Box internet"
+              />
+              Box internet
+            </li>
+            <li class="fadeIn">
+              <img
+              src="images/electricite.svg"
+              width="48"
+              alt="Électricité"
+              />
+              Électricité
+            </li>
+            <li class="fadeIn">
+              <img src="images/gaz.svg" width="48" alt="Gaz" />
+              Gaz
+            </li>
+            <li class="fadeIn">
+              <img src="images/banque.svg" width="48" alt="Banque" />
+              Banque
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="contact-us" id="contact-us">
+      <div class="row">
+        <div class="col content">
+          <h2 class="fadeIn">Nous contacter</h2>
+          <div class="row justify-content-end">
+            <div class="col col-md-6">
+              <form>
+                <ul class="wrapper">
+                  <li class="form-row">
+                    <label>Nom</label>
+                    <input
+                    type="text"
+                    id="fullname"
+                    placeholder="Saisissez votre nom"
+                    />
+                  </li>
+                  <li class="form-row">
+                    <label>Code postal</label>
+                    <input
+                    type="text"
+                    id="postalCode"
+                    placeholder="Saisissez votre code postal"
+                    />
+                  </li>
+                  <li class="form-row">
+                    <label>E-mail</label>
+                    <input
+                    type="text"
+                    id="email"
+                    placeholder="Saisissez votre e-mail"
+                    />
+                  </li>
+                  <li class="form-row">
+                    <label>Téléphone</label>
+                    <input
+                    type="text"
+                    id="phone"
+                    placeholder="Saisissez votre numéro de tél."
+                    />
+                  </li>
+                  <li class="form-row">
+                    <label>Message</label>
+                    <textarea
+                    id="message"
+                    placeholder="Rédiger votre message ici..."
+                    ></textarea>
+                  </li>
+                  <li class="form-row">
+                    <button class="button" onClick="submitContactForm(event)">
+                      Envoyer
+                    </button>
+                  </li>
+                </ul>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <img
+    src="images/brainstormer.jpg"
+    alt="Brainstormer"
+    class="brainstormer"
+    />
+    <div class="testimonials">
+      <div class="row justify-content-center">
+        <div class="col-8">
+          <p class="text fadeIn">
+            « Je tenais à vous remercier pour toutes vos bonnes
+            recommandations et la patience dont vous avez su prendre à mon
+            égard dans la prise en main de mes dossiers et factures qui pour
+            certaines devenaient assez coûteuses. Votre conseil pour le
+            changement de banque à été salutaire car il me permet de réaliser
+            aujourd’hui une économie de plus de 200 euros à l’année. Bien que
+            réticent au départ, vous avez su me convaincre et surtout aider à
+            franchir le pas. Pour mon fournisseur d’accès, non seulement je
+            paie moins et la cerise sur le gâteau cela m’a permis d’avoir des
+            datas supplémentaires; ce qui m’arrange bien car je passe beaucoup
+            de temps sur internet. Bien cordialement »
+          </p>
+          <p class="author fadeIn">Pascal F.</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer">
+      <div class="row justify-content-center">
+        <div class="col-8">
+          <p class="text legal fadeIn">
+            Mentions légales | Lallier Finance 2022 - Tous droits réservés | Numéro Siren : 914 238 209
+          </p>
+          <p class="text hoster fadeIn">
+            Hébergé chez Amazon Web Services EMEA SARL, 38 avenue John F. Kennedy L-1855, Luxembourg
+          </p>
+        </div>
+      </div>
+    </div>  
+  </div>
+</body>
+</html>

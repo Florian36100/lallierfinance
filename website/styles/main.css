@@ -1,0 +1,287 @@
+html,
+body {
+  padding: 0;
+  margin: 0;
+  color: #025955;
+  font-family: "Avenir", Helvetica, sans-serif;
+  font-size: 15px;
+  font-weight: lighter;
+}
+
+@font-face {
+  font-family: "Raleway";
+  src: url("../fonts/raleway-latin-regular.woff2") format("woff2"),
+    url("../fonts/raleway-latin-regular.woff") format("woff");
+}
+
+h2 {
+  font-family: Raleway;
+  text-transform: uppercase;
+  font-size: 40px;
+}
+
+.container-fluid {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.row {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.row > * {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+a.button {
+  width: 105px;
+  display: inline-block;
+  text-decoration: none;
+  background-color: #fff;
+  color: #397f77;
+  padding: 15px 25px;
+}
+
+button {
+  background-color: #fff;
+  color: #397f77;
+  padding: 15px 25px;
+  border: none;
+  cursor: pointer;
+}
+
+.fadeIn {
+  justify-content: center;
+  text-align: center;
+  opacity: 0;
+}
+
+.landing {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 800px;
+  background-image: url("../images/landing.jpg");
+  background-size: cover;
+  text-align: center;
+}
+
+.landing h2 {
+  font-size: 72px;
+}
+
+.about {
+  color: #fff;
+  background-color: #397f77;
+}
+
+.about .content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 120px 120px;
+}
+
+.about .content h2 {
+  text-align: center;
+  font-family: Raleway;
+  text-transform: uppercase;
+  font-size: 40px;
+}
+
+.about .content p {
+  text-align: center;
+  font-size: 18px;
+  margin-bottom: 35px;
+}
+
+.services .content {
+  margin-bottom: 120px;
+}
+
+.services .content .col-4 {
+  color: #fff;
+  background-color: #025955;
+  margin-right: 50px;
+  margin-right: 0px;
+  width: 300px;
+}
+
+.services-gap{
+  gap: 30px;
+}
+
+.services .content h2 {
+  text-align: center;
+}
+
+.services .content .col-4 {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin-top: 40px;
+}
+
+.services .content .col-4 .content {
+  padding: 40px;
+}
+
+.services .content h3 {
+  height: 50px;
+  text-align: center;
+  font-size: 22px;
+}
+
+.services .content p {
+  text-align: center;
+  font-size: 15px;
+}
+
+.services .content img {
+  width: 100%;
+}
+
+.bills .image {
+  background-image: url("../images/documents.jpg");
+  background-size: cover;
+}
+
+.bills .content {
+  color: #fff;
+  background-color: #025955;
+  font-size: 18px;
+  padding: 100px 160px 0;
+  text-align: center;
+}
+
+.bills ul {
+  padding-left: 0;
+  margin: 80px 0;
+}
+
+.bills ul li {
+  display: flex;
+  align-items: center;
+  list-style-type: none;
+  font-size: 25px;
+  margin: 50px 0;
+  gap: 15px;
+}
+
+.bills ul li img {
+  margin-right: 5px;
+}
+
+.contact-us {
+  color: #fff;
+  background-color: #397f77;
+}
+
+.contact-us .content {
+  margin: 40px 160px;
+}
+
+.contact-us .wrapper {
+  list-style-type: none;
+  padding: 0;
+  border-radius: 3px;
+}
+
+.contact-us .form-row {
+  display: flex;
+  flex-direction: column;
+  padding: 0.5em;
+}
+
+.contact-us .form-row > button {
+  background-color: #fff;
+  color: #397f77;
+  padding: 15px 25px;
+  border: 0;
+}
+
+.contact-us input,
+.contact-us textarea {
+  background: none;
+  color: #fff;
+  height: 51px;
+  border: 1px solid #fff;
+  outline: none;
+}
+
+.contact-us input::placeholder,
+.contact-us textarea::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.testimonials {
+  text-align: center;
+  margin: 60px 0;
+}
+
+.testimonials .author {
+  font-size: 18px;
+}
+
+.footer {
+  text-align: center;
+}
+
+.footer .legal {
+  margin-bottom: 0;
+}
+
+.footer .hoster {
+  margin-top: 0;
+}
+
+.brainstormer {
+  width: 100%;
+  height: auto;
+}
+
+@media screen and (max-width: 768px) {
+  .menu {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .menu ul {
+    flex-direction: column;
+    padding-left: 60px;
+    text-align: center;
+  }
+  .menu ul li {
+    padding: 10px 0;
+  }
+  .landing h2 {
+    font-size: 50px;
+  }
+  .landing {
+    width: auto;
+    height: 700px;
+  }
+}
+
+@media screen and (max-width: 576px) {
+  .menu {
+    position: relative;
+  }
+  .landing h2 {
+    font-size: 41px;
+  }
+  .about .content {
+    margin: 12px 12px;
+  }
+  .bills .content {
+    padding: 10px 16px 0;
+  }
+  .contact-us .content {
+    margin: 4px 16px;
+  }
+  .landing {
+    height: 700px;
+  }
+}
